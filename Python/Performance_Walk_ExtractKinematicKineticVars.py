@@ -34,7 +34,7 @@ from TreadmillFunctions import (findLandings, findTakeoffs, calcVLR,
                                  calcPeakBrake, findNextZero, delimitTrial,
                                  filterForce, trimForce, trimLandings,
                                  trimTakeoffs, forceMatrix, findPosNegWork,
-                                 loadProcessingDecisions, saveProcessingDecision)
+                                 askDataCheck, loadProcessingDecisions, saveProcessingDecision)
 
 
 fPath = 'Z:\\Testing Segments\\WorkWear\\2025\\2025_WWDrape_Materials_Danner\\Treadmill\\'
@@ -451,7 +451,7 @@ for ii in range(len(entries)):
             print('Previously accepted, not asking again: ' + fName)
         elif data_check >= 1:
             makeVizPlotForce(LGRF, RGRF, LHS, RHS, LGS, RGS, downhill=(tmpCond == 'Downhill'))
-            answer = messagebox.askyesno("Question","Is data clean?")
+            answer = askDataCheck()
 
             if answer == False:
                 plt.close('all')
@@ -468,7 +468,7 @@ for ii in range(len(entries)):
 
         # Record the decision straight away, inside the loop, so a run that
         # fails later keeps every decision made so far
-        if priorDecision == '' or data_check == 2:
+        if answer is not None and (priorDecision == '' or data_check == 2):
             if answer == False:
                 saveProcessingDecision(fPath, scriptName, entries[ii], 'bad',
                                        Subject=tmpSub, Config=tmpConfig,

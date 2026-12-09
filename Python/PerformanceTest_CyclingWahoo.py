@@ -13,7 +13,7 @@ import os
 import tkinter as tk
 from tkinter import messagebox 
 import addcopyfighandler
-from TreadmillFunctions import loadProcessingDecisions, saveProcessingDecision
+from TreadmillFunctions import askDataCheck, loadProcessingDecisions, saveProcessingDecision
 
 # Note on plotting
 # If plotting results in an error use the command:
@@ -161,12 +161,12 @@ for fName in entries:
           plt.xlabel('Time [sec]')
           plt.title(fName + '  -  blue = steady state, red = sprint')
 
-          answer = messagebox.askyesno("Question","Is data clean?")
+          answer = askDataCheck()
           plt.close('all')
 
       # Record the decision straight away, inside the loop, so a run that
       # fails later keeps every decision made so far
-      if priorDecision == '' or data_check == 2:
+      if answer is not None and (priorDecision == '' or data_check == 2):
           if answer == False:
               saveProcessingDecision(fPath, scriptName, fName, 'bad',
                                      Subject=tmpSub, Config=tmpConfig,
