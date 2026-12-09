@@ -26,7 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from tkinter import messagebox
-from TreadmillFunctions import loadProcessingDecisions, saveProcessingDecision
+from TreadmillFunctions import askDataCheck, loadProcessingDecisions, saveProcessingDecision
 
 
 StudyFolder = 'C:/Users/eric.honert/OneDrive - BOA Technology Inc/PFL Team - General/Testing Segments/Outdoor/Hike_Trek/2026_Mechanistic_TrekInField_Scarpa/'
@@ -628,22 +628,14 @@ for vo2_name in sorted(data):
         # otherwise the window can come up blank behind the question
         plt.pause(0.1)
 
-        # The dialog gets its own window, put in front. Called bare it borrows
-        # the default root - and the root made for the up-to-date question at
-        # startup has already been destroyed - which opens the box behind
-        # Spyder, where it looks like nothing happened at all.
-        dialogRoot = tk.Tk()
-        dialogRoot.withdraw()
-        dialogRoot.attributes('-topmost', True)
-        answer = messagebox.askyesno("Data check",
-                                     'Is VO2 data clean for ' + subject + '?',
-                                     parent = dialogRoot)
-        dialogRoot.destroy()
+        # askDataCheck builds and fronts its own window, so the scaffolding
+        # that used to be needed here has gone with it
+        answer = askDataCheck('Is VO2 data clean for ' + subject + '?')
         plt.close(fig)
 
     # Record the decision straight away, inside the loop, so a run that fails
     # later keeps every decision made so far
-    if priorDecision == '' or data_check == 2:
+    if answer is not None and (priorDecision == '' or data_check == 2):
         if answer == False:
             saveProcessingDecision(fPath, scriptName, vo2_name, 'bad',
                                    Subject=subject,

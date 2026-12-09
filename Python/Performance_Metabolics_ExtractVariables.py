@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import os
 import tkinter as tk
 from tkinter import messagebox 
-from TreadmillFunctions import loadProcessingDecisions, saveProcessingDecision
+from TreadmillFunctions import askDataCheck, loadProcessingDecisions, saveProcessingDecision
 
 fPath = 'C:\\Users\\eric.honert\\Boa Technology Inc\\PFL Team - General\\Testing Segments\\Cycling Performance Tests\\2025_Performance_CyclingLacevBOA_Specialized\\Metabolics\\'
 fileExt = r".xlsx"
@@ -230,7 +230,7 @@ for fName in entries:
             elif data_check >= 1:
                 degbug2MinEpoch(dat, configLab)
                 plt.savefig(saveFolder + '/' + fName.split('.')[0]+'_'+configLab +'.png')
-                answer = messagebox.askyesno("Question","Is data clean?")
+                answer = askDataCheck()
                 plt.close('all')
                 if answer == False:
                     print('Adding file to bad file list')
@@ -238,7 +238,7 @@ for fName in entries:
 
             # Record the decision straight away, inside the loop, so a run
             # that fails later keeps every decision made so far
-            if priorDecision == '' or data_check == 2:
+            if answer is not None and (priorDecision == '' or data_check == 2):
                 if answer == False:
                     saveProcessingDecision(fPath, scriptName, decisionKey, 'bad',
                                            Subject=tmpSub, Config=configLab,

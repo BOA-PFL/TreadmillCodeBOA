@@ -37,7 +37,7 @@ import tkinter as tk
 from tkinter import messagebox
 from TreadmillFunctions import (findLandings, findTakeoffs, calcVLR,
                                  trimForce, trimLandings, trimTakeoffs,
-                                 findPosNegWork, loadProcessingDecisions,
+                                 findPosNegWork, askDataCheck, loadProcessingDecisions,
                                  saveProcessingDecision)
 
 #______________________________________________________________________________
@@ -640,7 +640,7 @@ for ii, entry in enumerate(entries):
             plt.xlabel('Step #')
             plt.tight_layout()
 
-            answer = messagebox.askyesno("Question","Is data clean?")
+            answer = askDataCheck()
 
             if answer == False:
                 print('Adding file to bad file list')
@@ -658,7 +658,7 @@ for ii, entry in enumerate(entries):
 
         # Record the decision straight away, inside the loop, so a run that
         # fails later keeps every decision made so far
-        if priorDecision == '' or data_check == 2:
+        if answer is not None and (priorDecision == '' or data_check == 2):
             if answer == False:
                 saveProcessingDecision(fPath, scriptName, entry, 'bad',
                                        Subject=tmpSub, Config=tmpConfig,
